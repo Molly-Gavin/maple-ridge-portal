@@ -22,9 +22,9 @@
         <nav aria-label="Main menu">
             <ul>
                 <li><a href="{% url 'home' %}">Home</a></li>
-                <!-- These links will work once we build the pages -->
-                <li><a href="#">Services</a></li>
-                <li><a href="#">Providers</a></li>
+                {# url builds each link from the name in pages/urls.py #}
+                <li><a href="{% url 'services' %}">Services</a></li>
+                <li><a href="{% url 'providers' %}">Providers</a></li>
                 <li><a class="button" href="#">Patient Portal</a></li>
             </ul>
         </nav>

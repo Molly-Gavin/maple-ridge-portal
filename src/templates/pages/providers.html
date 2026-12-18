@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Providers | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    <h1>Our Providers</h1>
+    <p>Meet the team caring for you and your family.</p>
+</section>
+
+<section class="cards" aria-label="List of providers">
+    {# Loop through providers from the database #}
+    {% for provider in providers %}
+    <div class="card">
+        <h2>{{ provider.first_name }} {{ provider.last_name }}, {{ provider.credentials }}</h2>
+        <p><strong>{{ provider.title }}</strong></p>
+        <p>{{ provider.bio }}</p>
+
+        {# Show a different label depending on the yes or no field #}
+        {% if provider.accepting_new_patients %}
+            <p class="badge badge-yes">Accepting new patients</p>
+        {% else %}
+            <p class="badge badge-no">Not accepting new patients</p>
+        {% endif %}
+    </div>
+
+    {# empty runs only when the database has no providers yet #}
+    {% empty %}
+    <p>Provider information is coming soon.</p>
+    {% endfor %}
+</section>
+{% endblock %}

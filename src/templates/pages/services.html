@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Services | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+{# Short heading area at the top of the page #}
+<section class="page-intro">
+    <h1>Our Services</h1>
+    <p>We care for patients of all ages, from newborns to seniors.</p>
+</section>
+
+<section class="cards" aria-label="List of services">
+    {# Loop through the services list sent by the view; one card per service #}
+    {% for service in services %}
+    <div class="card">
+        <h2>{{ service.name }}</h2>
+        <p>{{ service.description }}</p>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -99,3 +99,27 @@ nav a:hover {
     padding: 1rem;
     font-size: 0.9rem;
 }
+/* Heading area at the top of inner pages */
+.page-intro {
+    background: var(--light);
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Small label for accepting or not accepting patients */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* Dark text on light backgrounds keeps strong color contrast (WCAG) */
+.badge-yes {
+    background: #e3f1e9;
+    color: #1f4d38;
+}
+.badge-no {
+    background: #f6e3e3;
+    color: #7a1f1f;
+}
