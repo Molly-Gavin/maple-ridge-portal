@@ -1,0 +1,12 @@
+# Virtual environment folder: every computer makes its own, so it stays off GitHub
+.venv/
+
+# Python cache files that are created automatically
+__pycache__/
+*.pyc
+
+# The local database: it will hold fake patients and test logins, so keep it off GitHub
+db.sqlite3
+
+# Mac system file
+.DS_Store

@@ -1,0 +1,33 @@
+<!-- Use base.html as the frame for this page -->
+{% extends "base.html" %}
+
+<!-- Fill in the title block from base.html -->
+{% block title %}Home | Maple Ridge Family Medicine{% endblock %}
+
+<!-- Everything below goes inside the main area of base.html -->
+{% block content %}
+<section class="hero">
+    <h1>Care for every stage of life</h1>
+    <p>Family medicine for children, adults, and seniors in a friendly, local practice.</p>
+    <a class="button" href="#">Log in to the Patient Portal</a>
+</section>
+
+<!-- Three information cards -->
+<section class="cards" aria-label="Clinic information">
+    <div class="card">
+        <h2>Hours</h2>
+        <p>Monday to Friday: 8 AM to 5 PM</p>
+        <p>Saturday: 9 AM to noon</p>
+    </div>
+    <div class="card">
+        <h2>Contact</h2>
+        <!-- 555 numbers are reserved for fiction, so this one is safe to use -->
+        <p>Phone: (802) 555-0142</p>
+        <p>12 Orchard Lane, Maple Ridge, VT</p>
+    </div>
+    <div class="card">
+        <h2>Patient Portal</h2>
+        <p>Message your care team, request appointments, and read your visit summaries.</p>
+    </div>
+</section>
+{% endblock %}

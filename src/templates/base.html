@@ -1,0 +1,43 @@
+<!-- load static lets us link to files in the static folder -->
+{% load static %}
+<!DOCTYPE html>
+<!-- lang tells screen readers which language to read in -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Makes the page fit phone screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Each page can fill in its own title; this is the fallback -->
+    <title>{% block title %}Maple Ridge Family Medicine{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <!-- Skip link: lets keyboard users jump past the menu (WCAG) -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <!-- url 'home' builds the link from the name in pages/urls.py -->
+        <a class="logo" href="{% url 'home' %}">Maple Ridge Family Medicine</a>
+        <!-- aria-label names this menu for screen readers -->
+        <nav aria-label="Main menu">
+            <ul>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <!-- These links will work once we build the pages -->
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Providers</a></li>
+                <li><a class="button" href="#">Patient Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Each page puts its own content inside this block -->
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <!-- Demo notice: the clinic and all data are made up -->
+        <p>Maple Ridge Family Medicine is a fictional clinic. This site is a portfolio demo and holds no real patient information.</p>
+    </footer>
+</body>
+</html>
