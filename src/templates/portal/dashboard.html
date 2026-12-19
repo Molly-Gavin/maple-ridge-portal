@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}My Portal | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+    {# firstof shows the first name if there is one, otherwise the username #}
+    <h1>Welcome, {% firstof user.first_name user.username %}</h1>
+</section>
+
+{# is_clinic_staff and is_patient come from the shortcuts in accounts/models.py #}
+{% if user.is_clinic_staff %}
+
+    <section class="cards" aria-label="Staff tools">
+        <div class="card">
+            <h2>Patient Messages</h2>
+            <p>Read and reply to messages from patients.</p>
+        </div>
+        <div class="card">
+            <h2>Appointment Requests</h2>
+            <p>Review and confirm requested appointments.</p>
+        </div>
+    </section>
+
+{% else %}
+
+    <section class="cards" aria-label="Patient tools">
+        <div class="card">
+            <h2>Messages</h2>
+            <p>Send a message to your care team.</p>
+        </div>
+        <div class="card">
+            <h2>Appointments</h2>
+            <p>See upcoming visits and request a new one.</p>
+        </div>
+        <div class="card">
+            <h2>Visit Summaries</h2>
+            <p>Read notes from your past visits.</p>
+        </div>
+    </section>
+
+{% endif %}
+{% endblock %}

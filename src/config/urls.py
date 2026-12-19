@@ -3,8 +3,12 @@ from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
-    # The admin page you just used
+    # The admin page
     path("admin/", admin.site.urls),
-    # Send everything else to the pages app
+    # Django's built in login and logout pages: /accounts/login/ and /accounts/logout/
+    path("accounts/", include("django.contrib.auth.urls")),
+    # The portal app: everything under /portal/
+    path("portal/", include("portal.urls")),
+    # Everything else goes to the public pages app
     path("", include("pages.urls")),
 ]

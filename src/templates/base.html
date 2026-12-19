@@ -25,7 +25,19 @@
                 {# url builds each link from the name in pages/urls.py #}
                 <li><a href="{% url 'services' %}">Services</a></li>
                 <li><a href="{% url 'providers' %}">Providers</a></li>
-                <li><a class="button" href="#">Patient Portal</a></li>
+                {# user.is_authenticated is true when someone is logged in #}
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">My Portal</a></li>
+                    <li>
+                        {# Django requires logout to be a form (POST) for security, not a plain link #}
+                        <form method="post" action="{% url 'logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="button">Log Out</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a class="button" href="{% url 'login' %}">Patient Portal</a></li>
+                {% endif %}
             </ul>
         </nav>
     </header>

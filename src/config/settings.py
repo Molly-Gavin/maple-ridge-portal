@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     # Our apps
     "accounts",
     "pages",
+    "portal",
 ]
 
 MIDDLEWARE = [
@@ -132,3 +133,12 @@ MAILERS = {
 # Use our custom User (in accounts/models.py) instead of Django's default user
 AUTH_USER_MODEL = "accounts.User"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+
+# Where to send people who need to log in (the name comes from Django's built in login URL)
+LOGIN_URL = "login"
+
+# Where to send people right after they log in
+LOGIN_REDIRECT_URL = "dashboard"
+
+# Where to send people right after they log out
+LOGOUT_REDIRECT_URL = "home"

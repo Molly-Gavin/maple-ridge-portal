@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Log In | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <h1>Patient Portal Login</h1>
+
+    {# Shows "wrong username or password" when the login fails #}
+    {% if form.non_field_errors %}
+        <p class="form-error" role="alert">Your username or password was not correct. Please try again.</p>
+    {% endif %}
+
+    {# method="post" keeps the password out of the web address #}
+    <form method="post" class="login-form">
+        {# csrf_token is a hidden security code that blocks fake form submissions #}
+        {% csrf_token %}
+
+        {# Each field gets a real label, which screen readers need (WCAG) #}
+        <label for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" autocomplete="username" required>
+
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+
+        {# next remembers which page the person was trying to reach before logging in #}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit" class="button">Log In</button>
+    </form>
+</section>
+{% endblock %}
