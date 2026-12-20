@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ thread.subject }} | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="portal-page">
+    <h1>{{ thread.subject }}</h1>
+
+    {# thread.messages.all works because of related_name="messages" in models.py #}
+    {% for message in thread.messages.all %}
+        {# Staff and patient messages get different colors #}
+        <article class="message {% if message.sender.is_clinic_staff %}message-staff{% else %}message-patient{% endif %}">
+            <p class="message-meta">
+                <strong>{% firstof message.sender.first_name message.sender.username %}</strong>
+                {% if message.sender.is_clinic_staff %}(Care Team){% endif %}
+                on {{ message.created_at|date:"M j, Y g:i A" }}
+            </p>
+            {# linebreaks keeps the line breaks the person typed #}
+            {{ message.body|linebreaks }}
+        </article>
+    {% endfor %}
+
+    <h2>Reply</h2>
+    <form method="post" class="portal-form">
+        {% csrf_token %}
+        <label for="id_body">Your reply</label>
+        {{ form.body }}
+        {{ form.body.errors }}
+        <button type="submit" class="button">Send Reply</button>
+    </form>
+
+    <p><a href="{% url 'inbox' %}">Back to Messages</a></p>
+</section>
+{% endblock %}

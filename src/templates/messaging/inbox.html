@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Messages | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="portal-page">
+    <h1>Messages</h1>
+
+    {# Only patients get the New Message button #}
+    {% if user.is_patient %}
+        <p><a class="button" href="{% url 'new_thread' %}">New Message</a></p>
+    {% endif %}
+
+    {% if threads %}
+        <ul class="thread-list">
+            {% for thread in threads %}
+            <li>
+                {# thread.pk is the ID number that goes in the web address #}
+                <a href="{% url 'thread_detail' thread.pk %}">{{ thread.subject }}</a>
+
+                {# Staff need to know which patient sent it #}
+                {% if user.is_clinic_staff %}
+                    <span>From: {% firstof thread.patient.first_name thread.patient.username %}</span>
+                {% endif %}
+
+                {# date formats the time, for example: Dec 18, 2026 10:45 PM #}
+                <span class="thread-date">Last updated {{ thread.updated_at|date:"M j, Y g:i A" }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No messages yet.</p>
+    {% endif %}
+
+    <p><a href="{% url 'dashboard' %}">Back to My Portal</a></p>
+</section>
+{% endblock %}

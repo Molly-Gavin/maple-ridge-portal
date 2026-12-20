@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}New Message | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="portal-page">
+    <h1>New Message</h1>
+    <p>Your care team usually replies within one business day. For emergencies, call 911.</p>
+
+    <form method="post" class="portal-form">
+        {% csrf_token %}
+
+        {# form.subject builds an input with id="id_subject", so the label connects to it #}
+        <label for="id_subject">Subject</label>
+        {{ form.subject }}
+        {# Shows an error under the field if the input broke a rule #}
+        {{ form.subject.errors }}
+
+        <label for="id_body">Message</label>
+        {{ form.body }}
+        {{ form.body.errors }}
+
+        <button type="submit" class="button">Send Message</button>
+    </form>
+
+    <p><a href="{% url 'inbox' %}">Back to Messages</a></p>
+</section>
+{% endblock %}

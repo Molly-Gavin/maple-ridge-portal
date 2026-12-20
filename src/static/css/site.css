@@ -123,3 +123,76 @@ nav a:hover {
     background: #f6e3e3;
     color: #7a1f1f;
 }
+/* Main column for portal pages */
+.portal-page {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Inbox list: one box per conversation */
+.thread-list {
+    list-style: none;
+    padding: 0;
+}
+.thread-list li {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+.thread-date {
+    font-size: 0.9rem;
+    color: #555555;
+}
+
+/* Message boxes inside a conversation */
+.message {
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.message-patient {
+    background: var(--light);
+    border: 1px solid #dddddd;
+}
+.message-staff {
+    background: #e3f1e9;
+    border: 1px solid #b9d9c7;
+}
+.message-meta {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+}
+
+/* Forms in the portal */
+.portal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+/* font-family: inherit makes the textarea use the page font */
+.portal-form input,
+.portal-form textarea {
+    padding: 0.6rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #888888;
+    border-radius: 4px;
+}
+.portal-form input:focus,
+.portal-form textarea:focus {
+    outline: 3px solid var(--green);
+}
+.portal-form button {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+}
+
+/* Django puts field errors in a list with this class */
+.errorlist {
+    color: #7a1f1f;
+    margin: 0;
+}
