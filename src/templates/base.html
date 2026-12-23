@@ -10,6 +10,10 @@
     {# Each page can fill in its own title; this is the fallback #}
     <title>{% block title %}Maple Ridge Family Medicine{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    {# Short summary search engines show under the link; any page can replace it with its own #}
+    <meta name="description" content="{% block description %}Maple Ridge Family Medicine is a fictional family practice. This portfolio demo includes a secure patient portal with messaging.{% endblock %}">
+    {# The small icon in the browser tab #}
+    <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
 </head>
 <body>
     {# Skip link: lets keyboard users jump past the menu (WCAG) #}
