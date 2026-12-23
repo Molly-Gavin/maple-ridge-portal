@@ -1,8 +1,12 @@
 /* Colors saved as variables so they are easy to change in one place */
+/* Names describe each color's job, not its look, so they stay accurate if colors change */
 :root {
-    --green: #2f6b4f;
-    --green-dark: #1f4d38;
-    --light: #f4f7f5;
+    /* Main brand blue: header, focus outlines */
+    --primary: #1d4e89;
+    /* Darker blue: buttons */
+    --primary-dark: #123660;
+    /* Very light blue gray: page sections and patient messages */
+    --light: #f3f6fa;
     --text: #222222;
 }
 
@@ -33,7 +37,7 @@ body {
     align-items: center;
     flex-wrap: wrap;
     padding: 1rem 2rem;
-    background: var(--green);
+    background: var(--primary);
 }
 .logo {
     color: #ffffff;
@@ -62,7 +66,7 @@ nav a:hover {
 /* Reusable button style */
 .button {
     display: inline-block;
-    background: var(--green-dark);
+    background: var(--primary-dark);
     color: #ffffff;
     padding: 0.6rem 1.2rem;
     border-radius: 6px;
@@ -159,8 +163,8 @@ nav a:hover {
     border: 1px solid #dddddd;
 }
 .message-staff {
-    background: #e3f1e9;
-    border: 1px solid #b9d9c7;
+    background: #e6eef8;
+    border: 1px solid #b8cce6;
 }
 .message-meta {
     font-size: 0.9rem;
@@ -184,7 +188,7 @@ nav a:hover {
 }
 .portal-form input:focus,
 .portal-form textarea:focus {
-    outline: 3px solid var(--green);
+    outline: 3px solid var(--primary);
 }
 .portal-form button {
     align-self: flex-start;
