@@ -1,4 +1,4 @@
-<!-- load static lets us link to files in the static folder -->
+{# load static lets us link to files in the static folder #}
 {% load static %}
 <!DOCTYPE html>
 <!-- lang tells screen readers which language to read in -->
@@ -7,27 +7,30 @@
     <meta charset="UTF-8">
     <!-- Makes the page fit phone screens -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Each page can fill in its own title; this is the fallback -->
+    {# Each page can fill in its own title; this is the fallback #}
     <title>{% block title %}Maple Ridge Family Medicine{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
 <body>
-    <!-- Skip link: lets keyboard users jump past the menu (WCAG) -->
+    {# Skip link: lets keyboard users jump past the menu (WCAG) #}
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
-        <!-- url 'home' builds the link from the name in pages/urls.py -->
         <a class="logo" href="{% url 'home' %}">Maple Ridge Family Medicine</a>
-        <!-- aria-label names this menu for screen readers -->
+
+        {# aria-label names this menu for screen readers #}
         <nav aria-label="Main menu">
             <ul>
-                <li><a href="{% url 'home' %}">Home</a></li>
-                {# url builds each link from the name in pages/urls.py #}
-                <li><a href="{% url 'services' %}">Services</a></li>
-                <li><a href="{% url 'providers' %}">Providers</a></li>
+                {# request.resolver_match.url_name is the name of the current page, from urls.py #}
+                {# aria-current="page" tells screen readers which page you're on; the CSS also uses it for the underline #}
+                <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == "home" %}aria-current="page"{% endif %}>Home</a></li>
+                <li><a href="{% url 'services' %}" {% if request.resolver_match.url_name == "services" %}aria-current="page"{% endif %}>Services</a></li>
+                <li><a href="{% url 'providers' %}" {% if request.resolver_match.url_name == "providers" %}aria-current="page"{% endif %}>Providers</a></li>
+
                 {# user.is_authenticated is true when someone is logged in #}
                 {% if user.is_authenticated %}
-                    <li><a href="{% url 'dashboard' %}">My Portal</a></li>
+                    {# Every page under /portal/ counts as My Portal, including messages #}
+                    <li><a href="{% url 'dashboard' %}" {% if "/portal/" in request.path %}aria-current="page"{% endif %}>My Portal</a></li>
                     <li>
                         {# Django requires logout to be a form (POST) for security, not a plain link #}
                         <form method="post" action="{% url 'logout' %}" class="logout-form">
@@ -42,13 +45,23 @@
         </nav>
     </header>
 
-    <!-- Each page puts its own content inside this block -->
     <main id="main">
+        {# Shows one time notes from the messages framework, then Django clears them #}
+        {% if messages %}
+            {# role="status" makes screen readers announce the note without moving focus #}
+            <div class="flash-messages" role="status">
+                {% for note in messages %}
+                    {# note.tags is the type, such as "success", so each type can get its own color #}
+                    <p class="flash flash-{{ note.tags }}">{{ note }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {# Each page puts its own content inside this block #}
         {% block content %}{% endblock %}
     </main>
 
     <footer class="site-footer">
-        <!-- Demo notice: the clinic and all data are made up -->
         <p>Maple Ridge Family Medicine is a fictional clinic. This site is a portfolio demo and holds no real patient information.</p>
     </footer>
 </body>

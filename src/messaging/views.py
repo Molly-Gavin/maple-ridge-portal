@@ -1,3 +1,5 @@
+# messages shows one time notes like "Your message was sent." on the next page
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -42,6 +44,8 @@ def new_thread(request):
                 sender=request.user,
                 body=form.cleaned_data["body"],
             )
+            # Save a one time note to show on the next page
+            messages.success(request, "Your message was sent. Your care team usually replies within one business day.")
             # Redirect after a successful POST so a page refresh can't send it twice
             return redirect("thread_detail", pk=thread.pk)
     else:
@@ -73,6 +77,8 @@ def thread_detail(request, pk):
             )
             # Saving the thread updates updated_at, which moves it to the top of the inbox
             thread.save()
+            # Save a one time note to show on the next page
+            messages.success(request, "Your reply was sent.")
             return redirect("thread_detail", pk=thread.pk)
     else:
         form = ReplyForm()

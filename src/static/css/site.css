@@ -200,3 +200,41 @@ nav a:hover {
     color: #7a1f1f;
     margin: 0;
 }
+
+/* Underline the menu link for the current page */
+nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+/* One time notes such as "Your message was sent." */
+.flash-messages {
+    max-width: 800px;
+    margin: 1rem auto 0;
+    padding: 0 1rem;
+}
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin: 0;
+}
+/* Green means success, no matter what the brand color is */
+.flash-success {
+    background: #e3f1e9;
+    color: #1f4d38;
+    border: 1px solid #b9d9c7;
+}
+.flash-error {
+    background: #f6e3e3;
+    color: #7a1f1f;
+    border: 1px solid #e0b4b4;
+}
+
+/* Centered layout for error pages such as 404 */
+.error-page {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 0 1rem;
+    text-align: center;
+}

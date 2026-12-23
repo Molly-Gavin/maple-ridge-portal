@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Maple Ridge Family Medicine{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <h1>Page not found</h1>
+    <p>Sorry, we couldn't find that page. It may have moved, or the web address may have a typo.</p>
+    <p><a class="button" href="{% url 'home' %}">Go to the home page</a></p>
+    {# A phone number gives people another way to get help #}
+    <p>Need help? Call us at (802) 555-0142.</p>
+</section>
+{% endblock %}
